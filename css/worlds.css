@@ -1,0 +1,80 @@
+/* Shared by the three worlds: the world picker and the question panel's structure.
+   Each world's own stylesheet (space.css, journal.css, map.css) gives these their look. */
+
+/* ---------- world picker: four tall doorways, edge to edge */
+body.picker { margin: 0; background: #06090d; color: #fff; overflow: hidden; }
+.pk { position: fixed; inset: 0; }
+.pk-head { position: absolute; z-index: 3; left: 0; right: 0; top: 0; padding: 26px 34px 90px; background: linear-gradient(rgba(4, 7, 11, .88), rgba(4, 7, 11, .55) 55%, transparent); pointer-events: none; display: grid; grid-template-columns: 1fr auto; column-gap: 24px; font-family: "Source Sans 3", system-ui, sans-serif; }
+.pk-head h1 { font: 600 clamp(1.7rem, 3vw, 2.5rem)/1.1 "Source Sans 3", system-ui, sans-serif; margin: 0; } .pk-head p { grid-column: 1; margin: 6px 0 0; font-size: 1.08rem; color: #e4e9ee; } .pk-error:empty { display: none; } .pk-head .pk-error { color: #ffc9b8; font-weight: 600; }
+.pk-keep { grid-column: 2; grid-row: 1 / 3; align-self: start; pointer-events: auto; font: 600 1.05rem "Source Sans 3", system-ui, sans-serif; color: #0a0f14; background: #f3f5f7; border: 0; padding: 12px 20px; min-height: 44px; cursor: pointer; }
+.pk-doors { position: absolute; inset: 0; display: flex; }
+.pk-door { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; border: 0; padding: 0; margin: 0; background: #06090d; color: #fff; text-align: left; cursor: pointer; transition: flex-grow .7s cubic-bezier(.2, .75, .2, 1); font: inherit; border-radius: 0; }
+.pk-door + .pk-door { box-shadow: inset 2px 0 0 rgba(0, 0, 0, .8); } .pk-door:hover, .pk-door:focus-visible { flex-grow: 2.1; } .pk-door:focus-visible { outline: 4px solid #fff; outline-offset: -8px; box-shadow: none; } .pk-door:disabled { cursor: default; } .pk-door.chosen { flex-grow: 9; }
+.pk-art { position: absolute; top: 0; height: 100%; width: max(100vw, 160vh); max-width: none; left: 50%; transform: translateX(var(--x)); object-fit: cover; transition: filter .5s, opacity .8s; filter: brightness(.82); } .pk-film { opacity: 0; } .pk-film.on { opacity: 1; } .pk-door:hover .pk-art, .pk-door:focus-visible .pk-art { filter: none; }
+.pk-sea { --x: -80%; } .pk-space { --x: -58%; } .pk-wizard { --x: -50%; } .pk-forest { --x: -45%; }
+.pk-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 150px 26px 34px; min-width: 0; display: grid; justify-items: start; gap: 10px; background: linear-gradient(transparent, rgba(3, 6, 9, .55) 40%, rgba(3, 6, 9, .92)); }
+.pk-text strong { font-weight: 400; font-size: clamp(1.8rem, 3.1vw, 3.1rem); line-height: 1; } .pk-line { font-size: 1.08rem; line-height: 1.4; max-width: 17em; min-height: 2.8em; color: #f1f4f6; } .pk-text em { font-style: normal; font-size: 1.1rem; padding: 12px 22px; margin-top: 6px; }
+.pk-sea strong { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: clamp(2.1rem, 3.7vw, 3.7rem); } .pk-sea .pk-line { font-family: "Source Sans 3", sans-serif; } .pk-sea em { font-family: "Barlow Condensed", sans-serif; font-weight: 600; color: #10212e; background: #f0a24b; transform: skewX(-8deg); font-size: 1.3rem; }
+.pk-space strong { font-family: "Chakra Petch", sans-serif; font-weight: 600; } .pk-space .pk-line { font-family: "IBM Plex Sans", sans-serif; } .pk-space em { font-family: "Chakra Petch", sans-serif; color: #1c0f05; background: #ffa24c; border-radius: 30px; }
+.pk-wizard strong { font-family: "Grenze Gotisch", serif; font-weight: 600; font-size: clamp(2.1rem, 3.7vw, 3.7rem); color: #ffe6b0; } .pk-wizard .pk-line { font-family: "EB Garamond", serif; font-size: 1.22rem; } .pk-wizard em { font-family: "Grenze Gotisch", serif; font-size: 1.4rem; color: #ffe9bd; background: #6b1622; box-shadow: inset 0 0 0 2px #d9a24a; }
+.pk-forest strong { font-family: "Young Serif", serif; } .pk-forest .pk-line { font-family: "Literata", serif; } .pk-forest em { font-family: "Young Serif", serif; color: #fff7de; background: #35542a; clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px), 0 12px); padding-left: 30px; }
+@media (max-width: 760px) { body.picker { overflow: auto; } .pk { position: relative; inset: auto; } .pk-head { position: relative; padding: 22px 20px; background: none; grid-template-columns: 1fr; } .pk-keep { grid-column: 1; grid-row: auto; margin-top: 12px; justify-self: start; } .pk-doors { position: relative; inset: auto; flex-direction: column; } .pk-door { flex: none; height: 300px; } .pk-art { width: max(100vw, 480px); } .pk-sea { --x: -60%; } .pk-text { padding: 100px 20px 22px; } .pk-line { min-height: 0; } .pk-text em { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pk-door, .pk-art { transition: none; } }
+.credits-link { color: inherit; display: inline-block; padding: 8px 0; }
+.gate-foot { text-align: center; } .gate-foot a { color: #fff; }
+/* sign in: the same four doorways, waiting in the dark */
+body.gate { min-height: 100vh; margin: 0; background: linear-gradient(rgba(4, 8, 14, .5), rgba(4, 8, 14, .72)), url(../art/picker/gate.webp?v=202612311213) center / cover fixed #0a1016; } body.gate .topbar { background: none; border: 0; box-shadow: none; color: #fff; } body.gate .muted:not(.card *) { color: #e4e9ee; }
+
+/* ---------- question panel structure (all worlds) */
+.q-panel { display: flex; flex-direction: column; gap: 12px; }
+.q-skill { font-size: .85rem; opacity: .8; }
+.q-prompt { font-size: 1.15rem; line-height: 1.5; }
+.q-display { border-radius: 10px; padding: 10px; overflow-x: auto; }
+.q-display .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.q-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.q-actions .w-btn { flex: 1 1 150px; }
+.q-feedback:empty { display: none; }
+.help-msg { font-weight: 700; margin-bottom: 4px; }
+.worked { margin-top: 8px; padding: 10px; border-radius: 10px; }
+.worked-label { font-size: .8rem; opacity: .75; margin-bottom: 4px; }
+.steps { margin: 6px 0 0; padding-left: 1.3em; }
+.steps li + li { margin-top: 4px; }
+.special { margin-top: 8px; font-weight: 650; }
+.w-btn { appearance: none; cursor: pointer; font: inherit; min-height: 48px; padding: 10px 18px; touch-action: manipulation; }
+.w-btn:disabled { opacity: .45; cursor: not-allowed; }
+.w-btn.small { min-height: 38px; padding: 6px 12px; font-size: .9rem; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.hidden { display: none !important; }
+.tiny { font-size: .85rem; opacity: .85; margin: 4px 0; }
+
+/* Calculator inside worlds keeps its own simple look; worlds tint it. */
+.calc-btn { flex: 0 1 auto !important; }
+
+/* Reduced motion: everything still works, nothing moves on its own. */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+@media (prefers-reduced-motion: reduce) { html:not(.full-motion) *, html:not(.full-motion) *::before, html:not(.full-motion) *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
+
+
+.no-practice { position: fixed; z-index: 50; left: 50%; top: 12px; transform: translateX(-50%); max-width: min(560px, 92vw); padding: 12px 18px; border-radius: 10px; background: #fff6d6; color: #3b2d00; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); font: 600 1rem/1.4 system-ui, sans-serif; text-align: center; }
+
+/* Small print inside the answer tools, large enough to read on every world's question surface. */
+.paper .tool .help, .paper .small, .paper .order-ends, .paper .legend-note { font-size: 1rem; line-height: 1.4; } .paper .tool button { font-size: 1rem; }
+
+/* pieces every 3D world shares; each world's own file gives them their look */
+.wx-help { padding: 14px 18px; } .wx-glyph svg { width: 26px; height: 26px; display: block; } .wx-badge { pointer-events: none; } .wx-crew.blocked { opacity: .45; } .wx-crew.away { visibility: hidden; } .wx-say { min-height: 1.5em; }
+/* no 3D on this device: each world falls back to a still of itself */
+.w-sea .no3d { background: linear-gradient(rgba(3, 10, 18, .35), rgba(3, 10, 18, .35)), url(../art/picker/sea.webp?v=202612311213) center / cover !important; } .w-cosmos .no3d { background: url(../art/picker/space.webp?v=202612311213) center / cover !important; } .w-academy .no3d { background: url(../art/picker/wizard.webp?v=202612311213) center / cover !important; } .w-forest .no3d { background: url(../art/picker/forest.webp?v=202612311213) center / cover !important; }
+.no3d .wx-tags { align-items: flex-start; } .no3d .wx-tags > * { align-content: start; }
+
+/* ---------- battle requests: the layout is shared, each world's card, fonts and buttons supply the look */
+.duel-ask { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 14px 0; } .duel-ask label { font-weight: 600; }
+.duel-num { width: 5.2em; min-height: 46px; padding: 8px 12px; box-sizing: border-box; font: inherit; font-size: 1.3rem; text-align: center; color: inherit; background: transparent; border: 2px solid currentColor; border-radius: 3px; }
+.duel h2 { font-size: 1.25rem; margin: 20px 0 4px; } .duel-err:empty { display: none; } .duel-err { font-weight: 600; }
+.duel-list { list-style: none; margin: 0; padding: 0; } .duel .duel-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 16px; margin: 0; padding: 9px 0; border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent); } .duel .duel-list li::before { display: none; }
+.duel-list strong { display: block; } .duel .duel-list .row { margin: 0; justify-content: flex-end; }
+.has-news { position: relative; } .has-news::after { content: ""; position: absolute; top: 5px; right: 5px; width: 13px; height: 13px; border-radius: 50%; background: #ffb02e; box-shadow: 0 0 0 3px rgba(0, 0, 0, .55); }
+.duel-note .row { margin-top: 10px; }
+.turns .sh, .turns .wx-says, .turns .says, .turns .wx-say, .turns .say { display: none !important; }
+.duel-marks { display: flex; gap: 8px; justify-content: center; align-items: center; margin: 8px 0; } .duel-marks span { min-width: 7em; text-align: right; }
+.duel-marks i { width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor; box-sizing: border-box; display: grid; place-items: center; font: 700 1rem/1 system-ui, sans-serif; } .duel-marks i.lit { background: #1f7a4d; border-color: #1f7a4d; color: #fff; }
+.q-clock { margin: 0 0 10px; font-weight: 700; font-size: 1.15rem; font-variant-numeric: tabular-nums; } .q-clock.low { color: #b3261e; }
