@@ -1,12 +1,12 @@
 // Deep Sea: the student pilots a research sub over an unmapped trench. Subjects are expeditions, strands are places on
 // the trench walls, skills are the living things there. A place goes from bare rock to full reef as its skills grow.
 // Questions are read off a solid chart sheet in the sub's instrument frame while the sea goes dim and quiet behind it.
-import { duelNote, hasNews, lobbyBody } from "./duel.js?v=202612311213";
-import { clear, el } from "../dom.js?v=202612311213";
-import { homeworkNote, homeworkWaiting } from "../homework.js?v=202612311213";
-import { homeStory } from "../games/panel.js?v=202612311213";
-import { outfit, STORY } from "../games/story.js?v=202612311213";
-import { callSign, groupByStrand, groupStage, likelyNext, loadCss, MESSAGES, pause, reduceMotion, sound, stageOf, strandKey } from "./core.js?v=202612311213";
+import { duelNote, hasNews, lobbyBody } from "./duel.js?v=202612311838";
+import { clear, el } from "../dom.js?v=202612311838";
+import { homeworkNote, homeworkWaiting } from "../homework.js?v=202612311838";
+import { homeStory } from "../games/panel.js?v=202612311838";
+import { outfit, STORY } from "../games/story.js?v=202612311838";
+import { callSign, groupByStrand, groupStage, likelyNext, loadCss, MESSAGES, pause, reduceMotion, sound, stageOf, strandKey } from "./core.js?v=202612311838";
 
 const PLACES = {
   B: { name: "Number Shelf", about: "Integers, fractions and percents" }, C: { name: "Pattern Gardens", about: "Patterns, algebra and coding" }, D: { name: "Data Hollow", about: "Graphs, averages and chance" },
@@ -29,7 +29,7 @@ async function enter(app, host) {
   const bar = el("i"), load = el("div", { class: "sea-load", role: "status" }, el("strong", {}, "Deep Sea"), el("span", {}, "Flooding the ballast tanks"), el("div", { class: "bar" }, bar));
   host.append(root); await loadCss("sea"); root.append(load);
   try {
-    const { buildSea } = await import("./sea/scene.js?v=202612311213");
+    const { buildSea } = await import("./sea/scene.js?v=202612311838");
     S = await buildSea(root, { stages: stagesOf(app), onProgress: (f) => (bar.style.width = `${Math.round(f * 100)}%`) });
   } catch (e) { console.error(e); S = null; }
   root.classList.toggle("no3d", !S); root.append(tags, hud); look(app); S?.setGoal(app.data.class_goal?.stage || 0); sound.ambience("sea"); load.remove();

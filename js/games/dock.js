@@ -1,7 +1,7 @@
 // The student's own ship, sub, apprentice or explorer on the home screen, wearing what they bought in the points shop.
 // A ship's paint shows straight away; a new craft or a fitted part comes from the game's own models, loaded only when worn.
 // The apprentice and the explorer always come from the game's models (always: true).
-import { T } from "../engine/stage.js?v=202612311213";
+import { T } from "../engine/stage.js?v=202612311838";
 
 /** hull: what the scene starts with. base(w): paints it. Returns wear(outfit). */
 export function dock({ st, world, hull, base = () => {}, always = false, size = 0 }) {
@@ -9,7 +9,7 @@ export function dock({ st, world, hull, base = () => {}, always = false, size = 
   const show = (own) => hull.children.forEach((c) => (c.visible = c === mine ? own : !own));
   const drop = () => { if (!mine) return; const g = mine; show(false); mine = null; hull.remove(g); };
   async function fit(w, n) {
-    const { skinOf } = await import("./run.js?v=202612311213"), { m, k } = await skinOf(world, st); if (n !== turn) return;
+    const { skinOf } = await import("./run.js?v=202612311838"), { m, k } = await skinOf(world, st); if (n !== turn) return;
     const g = m.craft(k, w), lights = []; g.traverse((o) => { if (o.isLight) lights.push(o); if (o.isMesh) o.castShadow = true; }); lights.forEach((l) => l.removeFromParent());
     // as big as the hull it replaces (engine flames aside), however wide the new one is
     drop(); const sizeOf = (o) => { const b = new T.Box3(), c = o.clone(); c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.scale.setScalar(1); c.updateMatrixWorld(true); c.traverse((q) => { if (q.isMesh && !q.material.isShaderMaterial && !q.material.transparent) b.expandByObject(q); }); return { s: b.getSize(new T.Vector3()), c: b.getCenter(new T.Vector3()) }; };

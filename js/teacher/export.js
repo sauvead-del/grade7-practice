@@ -1,7 +1,7 @@
 // Taking the numbers out: Google Sheets, CSV and a full backup.
-import { call } from "../api.js?v=202612311213";
-import { clear, el } from "../dom.js?v=202612311213";
-import { errText, modal } from "./ui.js?v=202612311213";
+import { call } from "../api.js?v=202612311838";
+import { clear, el } from "../dom.js?v=202612311838";
+import { errText, modal } from "./ui.js?v=202612311838";
 
 /**
  * Google Sheets without linking a Google account to this site: the table is copied, and a blank sheet opens in the

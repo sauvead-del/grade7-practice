@@ -1,5 +1,5 @@
 // Homework from the teacher: so many minutes of practice by a date. Shown on every world's home and "me" page.
-import { el } from "./dom.js?v=202612311213";
+import { el } from "./dom.js?v=202612311838";
 
 const day = (iso) => {
   const d = new Date(iso), days = Math.round((new Date(d).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 86_400_000);

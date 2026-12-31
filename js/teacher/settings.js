@@ -1,8 +1,9 @@
 // Settings. Class settings show one class, or all of them at once; every change saves straight away.
-import { call } from "../api.js?v=202612311213";
-import { clear, el } from "../dom.js?v=202612311213";
-import { CLASSES, SECTIONS, act, btn, confirmBox, download, failed, fmtDay, loading, modal, panel, pick, remember, saved, segs } from "./ui.js?v=202612311213";
-import { sheetBox } from "./export.js?v=202612311213";
+import { call } from "../api.js?v=202612311838";
+import { clear, el } from "../dom.js?v=202612311838";
+import { CLASSES, SECTIONS, act, btn, confirmBox, download, failed, fmtDay, loading, modal, panel, pick, remember, saved, segs } from "./ui.js?v=202612311838";
+import { sheetBox } from "./export.js?v=202612311838";
+import { addClass } from "./accounts.js?v=202612311838";
 
 export async function viewSettings(root) {
   const box = el("div", { class: "hub-body settings" }, loading()); root.append(el("div", { class: "page-head" }, el("h1", {}, "Settings")), box); let s, which = saved.class_code || "all";
@@ -43,6 +44,7 @@ export async function viewSettings(root) {
     let period = "year"; const names = { year: "School year", month: "This month", week: "This week" };
     clear(box).append(
       panel("Class settings", "Changes save straight away.", [said, segs("Class", [["all", "All classes"], ...CLASSES.map((c) => [c, c])], which, (v) => { which = v; drawClass(); })], classBox),
+      panel("Student accounts", "Make every account for a class at once.", null, row("Add a class", "Choose the class and how many students it has. Everyone starts with the same PIN and makes their own the first time they sign in.", btn("Add a class", () => addClass()))),
       panel("Students to check on", "When the overview should point a student out. Shared by every teacher.", null, row("Days without practice", null, num("alert_quiet_days", 1, 60, "days", "Days without practice")), row("Low first-try score", "After 15 questions in the period you're looking at.", num("alert_accuracy", 10, 90, "% or lower", "Low first-try score"))),
       panel("My overview", "Kept on this computer, for you only.", null,
         row("Open with", null, pick("Period", [["week", "This week"], ["month", "This month"], ["year", "School year"]], saved.period, (v) => remember({ period: v })), pick("Class", [["", "All classes"], ...CLASSES.map((c) => [c, c])], saved.class_code, (v) => remember({ class_code: v }))),

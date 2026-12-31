@@ -1,6 +1,6 @@
 // Charts for the teacher pages, drawn with plain page elements so the text stays sharp and every mark can be reached by
 // keyboard. One measure at a time, bars always start at zero, and each chart can be read as a table.
-import { clear, el } from "../dom.js?v=202612311213";
+import { clear, el } from "../dom.js?v=202612311838";
 
 let tip = null;
 /** Shows a small label while the pointer or the keyboard is on a mark. */

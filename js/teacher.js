@@ -1,16 +1,16 @@
 // Teacher site: sign in, first-time setup, and the hub (menu on the left, one page at a time on the right).
 // Each page lives in js/teacher/. The address after # says which page is open, so Back and reload work.
-import { call, currentSession, passwordSignIn, setSignedOutHandler, signOut } from "./api.js?v=202612311213";
-import { clear, el } from "./dom.js?v=202612311213";
-import { errText } from "./teacher/ui.js?v=202612311213";
-import { hideHint } from "./teacher/charts.js?v=202612311213";
-import { viewOverview } from "./teacher/overview.js?v=202612311213";
-import { viewStudent } from "./teacher/student.js?v=202612311213";
-import { viewEntry, viewStudents } from "./teacher/students.js?v=202612311213";
-import { viewHomework } from "./teacher/homework.js?v=202612311213";
-import { viewFeedback } from "./teacher/feedback.js?v=202612311213";
-import { viewReview } from "./teacher/review.js?v=202612311213";
-import { viewSettings } from "./teacher/settings.js?v=202612311213";
+import { call, currentSession, passwordSignIn, setSignedOutHandler, signOut } from "./api.js?v=202612311838";
+import { clear, el } from "./dom.js?v=202612311838";
+import { errText } from "./teacher/ui.js?v=202612311838";
+import { hideHint } from "./teacher/charts.js?v=202612311838";
+import { viewOverview } from "./teacher/overview.js?v=202612311838";
+import { viewStudent } from "./teacher/student.js?v=202612311838";
+import { viewEntry, viewStudents } from "./teacher/students.js?v=202612311838";
+import { viewHomework } from "./teacher/homework.js?v=202612311838";
+import { viewFeedback } from "./teacher/feedback.js?v=202612311838";
+import { viewReview } from "./teacher/review.js?v=202612311838";
+import { viewSettings } from "./teacher/settings.js?v=202612311838";
 
 const app = document.getElementById("app");
 const topbar = document.getElementById("topbar");

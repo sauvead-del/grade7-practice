@@ -1,6 +1,6 @@
 // Pieces every teacher page shares: messages, boxes that open over the page, dates, small controls, and saved choices.
-import { call } from "../api.js?v=202612311213";
-import { clear, el } from "../dom.js?v=202612311213";
+import { call } from "../api.js?v=202612311838";
+import { clear, el } from "../dom.js?v=202612311838";
 
 export const CLASSES = ["7A", "7B", "7C", "7D"];
 

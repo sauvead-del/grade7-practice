@@ -1,12 +1,12 @@
 // Runs one story chapter from start to finish: the blurb, the way in, the game itself, lives, pause, the ending and the way home.
 // The rules come from rules.js, the look from the world's skin. The server hands out the attempt and records how it went.
-import { call } from "../api.js?v=202612311213";
-import { announce, clear, el, html } from "../dom.js?v=202612311213";
-import { getPrefs, reduceMotion, setPref, sound } from "../worlds/core.js?v=202612311213";
-import { HUD, KIND_TEXT, outfit, STORY } from "./story.js?v=202612311213";
-import { KINDS, makeGame } from "./rules.js?v=202612311213";
+import { call } from "../api.js?v=202612311838";
+import { announce, clear, el, html } from "../dom.js?v=202612311838";
+import { getPrefs, reduceMotion, setPref, sound } from "../worlds/core.js?v=202612311838";
+import { HUD, KIND_TEXT, outfit, STORY } from "./story.js?v=202612311838";
+import { KINDS, makeGame } from "./rules.js?v=202612311838";
 
-const SKINS = { space: () => import("./space.js?v=202612311213"), sea: () => import("./sea.js?v=202612311213"), wizard: () => import("./wizard.js?v=202612311213"), forest: () => import("./forest.js?v=202612311213") };
+const SKINS = { space: () => import("./space.js?v=202612311838"), sea: () => import("./sea.js?v=202612311838"), wizard: () => import("./wizard.js?v=202612311838"), forest: () => import("./forest.js?v=202612311838") };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), kits = new Map();
 /** The world's game models, loaded once per visit to that world. */
 export async function skinOf(world, S) { const m = await SKINS[world](); if (kits.get(world)?.S !== S) kits.set(world, { S, k: m.load(S, "") }); return { m, k: await kits.get(world).k }; }

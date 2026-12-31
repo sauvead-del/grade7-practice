@@ -2,22 +2,22 @@
 // Four worlds (Deep Sea, Outer Space, Wizarding Academy, Forester's Field Guide) present exactly the same learning:
 // the same questions, help, ladder, points, battles and class goal. Only the look and movement differ.
 // Students never see a grade, level, score, percent, rank or count.
-import { activity, call, currentSession, setSignedOutHandler, signOut, storeSession } from "./api.js?v=202612311213";
-import { clear, el } from "./dom.js?v=202612311213";
-import { friendlyError, runBattle, runPlacement, runRound } from "./worlds/flows.js?v=202612311213";
-import { runChallenge } from "./worlds/duel.js?v=202612311213";
-import { getPrefs, setPref, sound } from "./worlds/core.js?v=202612311213";
-import { feedbackButton, feedbackLeave, showReplies } from "./feedback.js?v=202612311213";
-import { play, shopScreen, storyScreen } from "./games/panel.js?v=202612311213";
+import { activity, call, currentSession, setSignedOutHandler, signOut, storeSession } from "./api.js?v=202612311838";
+import { clear, el } from "./dom.js?v=202612311838";
+import { friendlyError, runBattle, runPlacement, runRound } from "./worlds/flows.js?v=202612311838";
+import { runChallenge } from "./worlds/duel.js?v=202612311838";
+import { getPrefs, setPref, sound } from "./worlds/core.js?v=202612311838";
+import { feedbackButton, feedbackLeave, showReplies } from "./feedback.js?v=202612311838";
+import { play, shopScreen, storyScreen } from "./games/panel.js?v=202612311838";
 
 const root = document.getElementById("root");
 const WORLDS = {
-  sea: { name: "Deep Sea", line: "Take a research sub into water nobody has mapped.", enter: "Dive in", load: () => import("./worlds/sea.js?v=202612311213") },
-  space: { name: "Outer Space", line: "Fly between planets and light up their dark sides.", enter: "Launch", load: () => import("./worlds/cosmos.js?v=202612311213") },
-  wizard: { name: "Wizarding Academy", line: "Wake a sleeping library, one chamber at a time.", enter: "Step inside", load: () => import("./worlds/academy.js?v=202612311213") },
-  forest: { name: "Forester’s Field Guide", line: "Draw what you find, and watch it come alive.", enter: "Set out", load: () => import("./worlds/forest.js?v=202612311213") },
+  sea: { name: "Deep Sea", line: "Take a research sub into water nobody has mapped.", enter: "Dive in", load: () => import("./worlds/sea.js?v=202612311838") },
+  space: { name: "Outer Space", line: "Fly between planets and light up their dark sides.", enter: "Launch", load: () => import("./worlds/cosmos.js?v=202612311838") },
+  wizard: { name: "Wizarding Academy", line: "Wake a sleeping library, one chamber at a time.", enter: "Step inside", load: () => import("./worlds/academy.js?v=202612311838") },
+  forest: { name: "Forester’s Field Guide", line: "Draw what you find, and watch it come alive.", enter: "Set out", load: () => import("./worlds/forest.js?v=202612311838") },
   // Put away: students who had this world choose a new one the next time they sign in. All progress stays.
-  map: { name: "Adventure Map", line: "Chart a forgotten realm, one quest at a time.", hidden: true, load: () => import("./worlds/map.js?v=202612311213") },
+  map: { name: "Adventure Map", line: "Chart a forgotten realm, one quest at a time.", hidden: true, load: () => import("./worlds/map.js?v=202612311838") },
 };
 /** The forest took over from the first field journal, so its students carry straight on. */
 const MOVED = { journal: "forest" };
@@ -125,6 +125,7 @@ function showSignIn(note) {
       start();
     } catch (e2) {
       btn.disabled = false;
+      if (e2.code === "choose_pin") return showChoosePin(+n, p);
       if (e2.code === "locked") err.textContent = "This account is locked for 15 minutes after too many tries. Ask your teacher to unlock it.";
       else if (e2.code === "wrong_pin" || e2.status === 401 || e2.status === 400) err.textContent = "That ID and PIN don't match. Check them and try again.";
       else err.textContent = friendlyError(e2);
@@ -134,6 +135,35 @@ function showSignIn(note) {
   });
   main.append(form, el("p", { class: "gate-foot" }, el("a", { href: "credits.html" }, "Credits")));
   id.focus();
+}
+
+/** First sign-in ever (or after a teacher's reset): the server lets nobody in until they have made their own PIN. */
+function showChoosePin(number, startPin) {
+  const main = plainShell(), field = (id) => el("input", { class: "text pin", id, type: "password", inputmode: "numeric", autocomplete: "new-password", maxlength: "6" });
+  const one = field("pin1"), two = field("pin2"), err = el("p", { class: "error", role: "alert" }), btn = el("button", { class: "btn", type: "submit" }, "Save my PIN");
+  const form = el("form", { class: "card stack", style: "max-width:420px;margin:30px auto" },
+    el("h1", {}, "Make your own PIN"),
+    el("p", {}, "Choose 6 digits that you'll remember. You'll use this PIN every time you sign in."),
+    el("p", { class: "notice" }, "Keep it to yourself. If you forget it, your teacher can help."),
+    el("div", {}, el("label", { class: "field", for: "pin1" }, "Your new PIN"), one),
+    el("div", {}, el("label", { class: "field", for: "pin2" }, "Type it again"), two),
+    err, el("div", { class: "row" }, btn, el("button", { class: "btn ghost", type: "button", onclick: () => showSignIn() }, "Back")));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault(); err.textContent = "";
+    const p = one.value.trim();
+    if (!/^\d{6}$/.test(p)) { err.textContent = "Your PIN needs 6 digits."; one.focus(); return; }
+    if (p !== two.value.trim()) { err.textContent = "Those two don't match. Type your PIN again."; two.value = ""; two.focus(); return; }
+    btn.disabled = true;
+    try {
+      storeSession(await call("auth", { action: "student_login", number, pin: startPin, new_pin: p }, { auth: false }), "student");
+      start();
+    } catch (e2) {
+      btn.disabled = false;
+      if (e2.code === "wrong_pin" || e2.code === "locked") return showSignIn("Someone has already made a PIN for this ID. If it wasn't you, tell your teacher.");
+      if (e2.code === "same_pin" || e2.code === "bad_new_pin") { err.textContent = e2.message; one.value = two.value = ""; one.focus(); } else err.textContent = friendlyError(e2);
+    }
+  });
+  main.append(form); one.focus();
 }
 
 // ------------------------------------------------------------------ choosing a world
@@ -148,12 +178,12 @@ function showWorldPicker(changing) {
     if (w.hidden) continue;
     const here = changing && app.data?.world === key;
     const door = el("button", { class: `pk-door pk-${key}`, type: "button" },
-      el("img", { class: "pk-art", src: `art/picker/${key}.webp?v=202612311213`, alt: "" }),
+      el("img", { class: "pk-art", src: `art/picker/${key}.webp?v=202612311838`, alt: "" }),
       el("span", { class: "pk-text" }, el("strong", {}, w.name), el("span", { class: "pk-line" }, w.line), el("em", {}, here ? "Your world now" : w.enter)));
     let film = null;
     const play = () => {
       if (still) return;
-      if (!film) { film = el("video", { class: "pk-art pk-film", src: `art/picker/${key}.webm?v=202612311213`, "aria-hidden": "true" }); Object.assign(film, { muted: true, playsInline: true }); film.addEventListener("playing", () => film.classList.add("on")); film.addEventListener("timeupdate", () => { if (film.currentTime > 7) film.classList.remove("on"); }); film.addEventListener("ended", () => { if (door.matches(":hover, :focus-visible")) { film.currentTime = 0; film.play().catch(() => {}); } }); door.querySelector("img").after(film); }
+      if (!film) { film = el("video", { class: "pk-art pk-film", src: `art/picker/${key}.webm?v=202612311838`, "aria-hidden": "true" }); Object.assign(film, { muted: true, playsInline: true }); film.addEventListener("playing", () => film.classList.add("on")); film.addEventListener("timeupdate", () => { if (film.currentTime > 7) film.classList.remove("on"); }); film.addEventListener("ended", () => { if (door.matches(":hover, :focus-visible")) { film.currentTime = 0; film.play().catch(() => {}); } }); door.querySelector("img").after(film); }
       film.play().catch(() => {});
     };
     const rest = () => { film?.classList.remove("on"); film?.pause(); };

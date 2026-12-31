@@ -1,12 +1,12 @@
 // The behaviour every 3D world shares: loading, the opening shot, moving between places, the question screen, contests,
 // class goal and settings. It owns no look at all: each world passes its own words, camera views, scene and hooks, and
 // styles everything in its own stylesheet, so no two worlds share a layout.
-import { duelNote, hasNews, lobbyBody } from "../worlds/duel.js?v=202612311213";
-import { clear, el } from "../dom.js?v=202612311213";
-import { homeworkNote, homeworkWaiting } from "../homework.js?v=202612311213";
-import { homeStory } from "../games/panel.js?v=202612311213";
-import { outfit, STORY } from "../games/story.js?v=202612311213";
-import { callSign, groupByStrand, groupStage, likelyNext, loadCss, MESSAGES, reduceMotion, sound, stageOf, strandKey } from "../worlds/core.js?v=202612311213";
+import { duelNote, hasNews, lobbyBody } from "../worlds/duel.js?v=202612311838";
+import { clear, el } from "../dom.js?v=202612311838";
+import { homeworkNote, homeworkWaiting } from "../homework.js?v=202612311838";
+import { homeStory } from "../games/panel.js?v=202612311838";
+import { outfit, STORY } from "../games/story.js?v=202612311838";
+import { callSign, groupByStrand, groupStage, likelyNext, loadCss, MESSAGES, reduceMotion, sound, stageOf, strandKey } from "../worlds/core.js?v=202612311838";
 
 const add = (p, ...k) => { p.append(...k.flat(3).filter((x) => x !== null && x !== undefined && x !== false)); return p; };
 

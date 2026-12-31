@@ -14,11 +14,11 @@ import {
 	Uint32BufferAttribute,
 	Vector3,
 	Vector4,
-} from './three.module.js?v=202612311213';
+} from './three.module.js?v=202612311838';
 
 /**
  * @module BufferGeometryUtils
- * @three_import import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js?v=202612311213';
+ * @three_import import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js?v=202612311838';
  */
 
 /**
@@ -35,7 +35,7 @@ import {
  * Tangents are stored like the normals: normalized Int8 or Int16 when the normals are, Float32 otherwise.
  *
  * @param {BufferGeometry} geometry - The geometry to compute tangents for.
- * @param {Object} MikkTSpace - Instance of `examples/jsm/libs/mikktspace.module.js?v=202612311213`, or `mikktspace` npm package.
+ * @param {Object} MikkTSpace - Instance of `examples/jsm/libs/mikktspace.module.js?v=202612311838`, or `mikktspace` npm package.
  * The bundled JavaScript implementation is ready immediately. Await `MikkTSpace.ready` before using a WebAssembly implementation.
  * @param {boolean} [negateSign=true] - Whether to negate the sign component (.w) of each tangent.
  * Required for normal map conventions in some formats, including glTF.

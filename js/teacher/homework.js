@@ -1,8 +1,8 @@
 // Homework: so many minutes of practice by a date. The server measures the time, so an open page doesn't count.
-import { call } from "../api.js?v=202612311213";
-import { clear, el } from "../dom.js?v=202612311213";
-import { CLASSES, act, btn, confirmBox, empty, errText, failed, fmtDay, isoDay, loading, modal, pick, remember, saved, segs, table, tag, testTag } from "./ui.js?v=202612311213";
-import { split } from "./charts.js?v=202612311213";
+import { call } from "../api.js?v=202612311838";
+import { clear, el } from "../dom.js?v=202612311838";
+import { CLASSES, act, btn, confirmBox, empty, errText, failed, fmtDay, isoDay, loading, modal, pick, remember, saved, segs, table, tag, testTag } from "./ui.js?v=202612311838";
+import { split } from "./charts.js?v=202612311838";
 
 export const STATE = { done: ["done", "ok"], late: ["done late", "ok"], part: ["part way", "warn"], none: ["not started", "bad"] };
 

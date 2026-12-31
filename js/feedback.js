@@ -1,8 +1,8 @@
 // The Feedback button: a student can tell the teacher about a glitch, a confusing question or an idea, and attach the
 // question and a picture. The picture is drawn from this page only (never the rest of the screen), so nothing else
 // that is open on the computer can end up in it, and the student sees and trims it before anything is sent.
-import { call } from "./api.js?v=202612311213";
-import { announce, clear, el } from "./dom.js?v=202612311213";
+import { call } from "./api.js?v=202612311838";
+import { announce, clear, el } from "./dom.js?v=202612311838";
 
 const MOST = 175_000; // characters; the server takes up to 180,000
 const KINDS = [["glitch", "Something broke"], ["question", "A question seems wrong"], ["idea", "I have an idea"]];

@@ -1,8 +1,8 @@
 // Question review: look at samples of every step, approve them, or turn them off.
-import { call } from "../api.js?v=202612311213";
-import { clear, el } from "../dom.js?v=202612311213";
-import { mountWidget } from "../widgets/index.js?v=202612311213";
-import { confirmBox, empty, errText, modal, pick, segs } from "./ui.js?v=202612311213";
+import { call } from "../api.js?v=202612311838";
+import { clear, el } from "../dom.js?v=202612311838";
+import { mountWidget } from "../widgets/index.js?v=202612311838";
+import { confirmBox, empty, errText, modal, pick, segs } from "./ui.js?v=202612311838";
 
 export async function viewReview(root, go, start = {}) {
   root.append(el("p", { class: "muted" }, "Loading…"));

@@ -1,9 +1,9 @@
 // Everything about one student on one page.
-import { call } from "../api.js?v=202612311213";
-import { clear, el } from "../dom.js?v=202612311213";
-import { act, ago, btn, empty, est, failed, fmtDate, fmtDay, hours, loading, modal, panel, pct, plural, remember, saved, segs, table, tag, testTag } from "./ui.js?v=202612311213";
-import { PERIODS, timePanel } from "./overview.js?v=202612311213";
-import { STATE } from "./homework.js?v=202612311213";
+import { call } from "../api.js?v=202612311838";
+import { clear, el } from "../dom.js?v=202612311838";
+import { act, ago, btn, empty, est, failed, fmtDate, fmtDay, hours, loading, modal, panel, pct, plural, remember, saved, segs, table, tag, testTag } from "./ui.js?v=202612311838";
+import { PERIODS, timePanel } from "./overview.js?v=202612311838";
+import { STATE } from "./homework.js?v=202612311838";
 
 export async function viewStudent(root, go, id) {
   const box = el("div", { class: "hub-body" }), title = el("h1", {}, "Student"); let turn = 0;
